@@ -1,0 +1,56 @@
+{
+  "customers": [
+    {
+      "customer_id": 1,
+      "email": "john.smith@email.com",
+      "password": "password123",
+      "name": "John Smith",
+      "total_balance": 5250.0,
+      "minimum_payment": 250.0,
+      "next_due": "2026-09-15",
+      "interest_rate": 8.5,
+      "payment_plan": {
+        "amount": "250.00",
+        "schedule": "monthly",
+        "method": "amex",
+        "established": "2026-08-20T17:23:42.272665"
+      },
+      "payment_method": "amex",
+      "failed_login_attempts": 0,
+      "account_locked": false
+    },
+    {
+      "customer_id": 2,
+      "email": "sarah.jones@email.com",
+      "password": "pass456",
+      "name": "Sarah Jones",
+      "total_balance": 3125.5,
+      "minimum_payment": 150.0,
+      "next_due": "2026-09-20",
+      "interest_rate": 8.5,
+      "payment_plan": {
+        "amount": "150.00",
+        "schedule": "monthly",
+        "method": "visa",
+        "established": "2026-08-20T17:39:10.610691"
+      },
+      "payment_method": "visa",
+      "failed_login_attempts": 0,
+      "account_locked": false
+    },
+    {
+      "customer_id": 3,
+      "email": "michael.brown@email.com",
+      "password": "secure789",
+      "name": "Michael Brown",
+      "total_balance": 8900.0,
+      "minimum_payment": 450.0,
+      "next_due": "2026-09-10",
+      "interest_rate": 8.5,
+      "payment_plan": null,
+      "payment_method": null,
+      "failed_login_attempts": 0,
+      "account_locked": false
+    }
+  ]
+}

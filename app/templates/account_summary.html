@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Account Summary - Legacy Trust Portal{% endblock %}
+
+{% block content %}
+  <section class="summary-section">
+    <article class="card">
+      <header class="card-header">
+        <h1 class="text-2xl mb-0">Account Summary</h1>
+      </header>
+
+      <div class="card-body">
+        <!-- Customer Information -->
+        <div class="summary-block">
+          <h2 class="text-lg font-bold mb-3">Account Details</h2>
+
+          <div class="summary-row">
+            <span class="summary-label">Account name:</span>
+            <span class="summary-value">{{ customer_name }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Total Balance:</span>
+            <span class="summary-value font-bold text-primary">£{{ total_balance }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Minimum payment:</span>
+            <span class="summary-value">£{{ minimum_payment }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Next payment due date:</span>
+            <span class="summary-value">{{ next_due }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Interest Rate (APR):</span>
+            <span class="summary-value">{{ interest_rate }}%</span>
+          </div>
+        </div>
+
+        <!-- Payment Plan Summary -->
+        <div class="summary-block">
+          <h2 class="text-lg font-bold mb-3">Your Payment Plan</h2>
+
+          <div class="summary-row">
+            <span class="summary-label">Monthly payment amount:</span>
+            <span class="summary-value font-bold">£{{ payment_amount }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Payment schedule:</span>
+            <span class="summary-value">{{ payment_schedule | capitalize }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Payment method:</span>
+            <span class="summary-value">{{ payment_method | capitalize }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Card ending in:</span>
+            <span class="summary-value">•••• •••• •••• {{ card_last_four }}</span>
+          </div>
+        </div>
+
+        <!-- Info Message -->
+        <div class="info-message">
+          <p class="text-sm">
+            Your payment plan has been confirmed. Your first payment will be processed according to your selected schedule. If you have any issues or need to modify your plan, please report a problem below.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="btn-group">
+          <a href="/report_problem" class="btn btn-secondary btn-full">Report a problem</a>
+          <a href="/payment" class="btn btn-primary btn-full">Make a payment</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <style>
+    .summary-section {
+      padding-top: 2rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.125rem;
+      color: #000000;
+      border-bottom: 2px solid #D32F2F;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-block {
+      margin-bottom: 2rem;
+    }
+
+    .summary-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-label {
+      font-weight: 600;
+      color: #666666;
+      flex: 1;
+    }
+
+    .summary-value {
+      text-align: right;
+      color: #000000;
+      min-width: 150px;
+    }
+
+    .text-primary {
+      color: #D32F2F;
+    }
+
+    .info-message {
+      background-color: #E8F5E9;
+      border-left: 4px solid #4CAF50;
+      border-radius: 4px;
+      padding: 1rem;
+      margin-top: 2rem;
+      color: #2E7D32;
+    }
+
+    .info-message p {
+      margin: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .btn-group {
+        flex-direction: row;
+      }
+
+      .btn {
+        flex: 1;
+      }
+    }
+  </style>
+{% endblock %}

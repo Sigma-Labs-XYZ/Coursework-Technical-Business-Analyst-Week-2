@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}2-Step Verification - Legacy Trust Portal{% endblock %}
+
+{% block content %}
+  <section class="verification-section">
+    <article class="card">
+      <header class="card-header">
+        <h1 class="text-2xl mb-0">2-step verification</h1>
+      </header>
+
+      <div class="card-body">
+        <p class="text-secondary mb-4">
+          Please check your email inbox and insert the 4 digit sequence:
+        </p>
+
+        <form method="POST" action="/verify" class="verification-form">
+          <div class="form-group">
+            <label for="code">Verification Code</label>
+            <input
+              type="text"
+              id="code"
+              name="code"
+              maxlength="4"
+              placeholder="____"
+              required
+              aria-label="4-digit verification code"
+              pattern="[0-9]{4}"
+            >
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary btn-full">Enter</button>
+          </div>
+        </form>
+
+        <p class="text-center text-sm text-secondary mt-3">
+          Did not receive the 2-step-verification email? Request it <a href="#" onclick="alert('Email resend feature coming soon'); return false;">here</a>.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <style>
+    .verification-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .verification-form {
+      margin-top: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    input[type="text"] {
+      font-size: 1.5rem;
+      letter-spacing: 0.5rem;
+      text-align: center;
+      font-family: monospace;
+    }
+  </style>
+{% endblock %}

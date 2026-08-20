@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Legacy Trust Portal{% endblock %}
+
+{% block content %}
+  <section class="login-section">
+    <article class="card">
+      <header class="card-header">
+        <h1 class="text-2xl mb-0">Legacy Trust Smart-Recovery Portal</h1>
+      </header>
+
+      <div class="card-body">
+        <p class="text-secondary mb-4">Please insert your details:</p>
+
+        <form method="POST" action="/login" class="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="your@email.com"
+              required
+              aria-label="Email address"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              required
+              aria-label="Password"
+            >
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary btn-full">Log in</button>
+          </div>
+        </form>
+
+        <p class="text-center text-sm text-secondary mt-3">
+          <a href="/recovery">Forgot your details? Request recovery email</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <style>
+    .login-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .login-form {
+      margin-top: 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  </style>
+{% endblock %}
