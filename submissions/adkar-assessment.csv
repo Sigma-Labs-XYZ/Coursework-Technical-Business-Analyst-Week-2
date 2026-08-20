@@ -1,0 +1,14 @@
+ADKAR Assessment,,,,,
+,,,,,
+Stakeholder,Awareness risk,Desire risk,Knowledge risk,Ability risk,Reinforcement risk
+Collections Agents,"Low – Experience duplicated work, missed follow-ups and manual processes, so understand why change is needed.","Medium – Likely to support reduced admin, but may bypass the portal if it creates extra work or doesn't handle real cases.","High/Medium – Will need training on the new workflow, follow-ups and escalation process.",High/Medium – Complex cases and exceptions may make the portal difficult to use in practice.,High – Risk of returning to spreadsheets/email if old workarounds remain available.
+Customers,Medium – Understand their debt but may not understand why they should use the new portal.,Medium – Some will value self-service; others may prefer agent contact or distrust it.,"High – Need clear instructions about options, actions and what happens next.","Medium – Accessibility, digital confidence and complex circumstances could prevent successful self-service.",Medium – Need clear confirmation that actions such as promises-to-pay have been recorded.
+Team Leaders / Management,Low – Understand the problems with the existing process and need for change.,"Low/Medium – Supportive if the portal saves time, handles exceptions and improves visibility.","Medium – Need to understand new workflows, escalation routes and management information.","Medium – Need tools to identify stuck, escalated and outstanding cases.",Medium – Need adoption and performance metrics to know whether the new process is working.
+,,,,,
+Risk and Mitigation Plan,,,,,
+Practical change risk,ADKAR area,Mitigation action,,,
+Agents bypass the portal and continue using spreadsheets/email.,"Desire, Ability, Reinforcement","Test the prototype with agents, ensuring key workflows are covered.",,,
+Complex cases don't fit the standard portal journey.,"Desire, Ability",Define clear exception and escalation paths and validate them with Gareth and agents.,,,
+Customers struggle with self-service and contact agents instead.,"Knowledge, Ability","Keep the journey simple, provide clear instructions/confirmations and maintain an obvious route to agent support.",,,
+Agents aren't confident using the new process.,"Knowledge, Ability",Provide role-specific training and guidance before launch.,,,
+Management can't tell whether adoption is successful.,Reinforcement,"Track usage, completion, abandonment, escalations and continued manual handling.",,,

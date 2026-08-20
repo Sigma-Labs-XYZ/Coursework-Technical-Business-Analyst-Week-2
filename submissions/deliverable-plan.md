@@ -1,0 +1,8 @@
+# Week 2 Deliverable Plan
+
+| Deliverable | Expected Completion | Estimated Time | Potential Blockers | Justification |
+|---|---|---|---|---|
+| To-Be workflow | Wednesday | 1.5–2 hours | Making sure exception and escalation paths reflect the agreed Phase 1 scope and Gareth's operational feedback. | Completed first because the workflow defines how the in-scope capabilities work together and provides the basis for writing accurate backlog stories. |
+| Prioritised Jira backlog | Thursday morning | 2–3 hours | Unconfirmed legacy-system integration requirements may affect dependencies and acceptance criteria. Stories also need to remain traceable to the agreed scope and workflow. | Completed after the workflow so stories can represent the actual To-Be journey. Extra time is allowed for acceptance criteria, prioritisation and dependencies. |
+| Clickable prototype | Thursday afternoon | 2–3 hours | AI-generated output may require several iterations. The prototype also needs to remain consistent with the backlog and Phase 1 scope. | Completed after the backlog so the prototype represents what is actually proposed for development rather than introducing additional functionality. |
+| State of the Product executive briefing | Friday morning | 2–3 hours | Depends on the scope, workflow, backlog and prototype being sufficiently complete. Requires additional time for Pyramid Principle structure and presentation polish. | Completed last because it brings together the final scope, value, feasibility, trade-offs and adoption risks into a recommendation for stakeholder approval. |

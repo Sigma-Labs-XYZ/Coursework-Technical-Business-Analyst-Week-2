@@ -1,0 +1,4 @@
+# Backlog Prioritisation Justification
+
+Prioritisation rationale:
+Backlog priority and ordering are based on the Phase 1 value case, critical dependencies, the To-Be workflow and identified change risks rather than screen order alone. Foundational access, data availability, audit, routing and account visibility capabilities are positioned early because later self-service functionality depends on them. Self-service payment arrangements are then prioritised highly because they were the highest-value opportunity in the ROI model, with a 36.5% base-case ROI. PTP recording and agent context preservation are also prioritised highly because they address missed follow-ups and duplicated work identified in the As-Is process. Reporting and abandonment analysis remain Medium priority because they improve visibility and future optimisation but do not prevent the core Phase 1 journey from operating.

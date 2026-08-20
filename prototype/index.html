@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legacy Trust Bank — Smart-Recovery</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-bank">Legacy Trust Bank</span>
+    <span class="brand-product">Smart-Recovery</span>
+  </div>
+  <div class="header-status" id="header-status"></div>
+</header>
+
+<main class="app-main">
+
+  <!-- SCREEN 1: LANDING -->
+  <section class="screen" data-screen="landing">
+    <div class="card">
+      <h1>Welcome to Smart-Recovery</h1>
+      <p>Smart-Recovery lets you view your overdue account and manage supported repayment actions online,
+        without needing to call the collections team for straightforward requests.</p>
+      <button class="btn btn-primary" onclick="goToVerify()">Start</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> Portal entry / no specific story</p>
+      <p><strong>Data:</strong> Introductory Smart-Recovery information</p>
+      <p><strong>Rule:</strong> No customer account information can be displayed before successful verification</p>
+      <p><strong>Next step:</strong> Identity Verification</p>
+      <p><strong>Branch outcome:</strong> None</p>
+    </div>
+
+    <p class="reviewer-links">
+      <a href="#" onclick="showScreen('audit'); return false;">Prototype review: Audit / Journey Review</a>
+    </p>
+  </section>
+
+  <!-- SCREEN 2: IDENTITY VERIFICATION -->
+  <section class="screen" data-screen="verify">
+    <div class="card">
+      <h1>Identity Verification</h1>
+      <p>Please confirm your details to access your Smart-Recovery account. This is a mock verification for prototype purposes.</p>
+      <label for="input-ref">Customer reference</label>
+      <input type="text" id="input-ref" placeholder="e.g. A1001">
+      <label for="input-postcode">Postcode</label>
+      <input type="text" id="input-postcode" placeholder="e.g. AB1 2CD">
+      <button class="btn btn-primary" onclick="verifyCustomer()">Verify</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-01, US-02</p>
+      <p><strong>Data:</strong> Mock customer verification details</p>
+      <p><strong>Rule:</strong> Customer must successfully verify before account information is displayed</p>
+      <p><strong>Next step:</strong> Account Summary</p>
+      <p><strong>Branch:</strong> Failed verification → Routed to Agent</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: VERIFICATION FAILED -->
+  <section class="screen" data-screen="verify-failed">
+    <div class="card">
+      <h1>We could not verify your identity</h1>
+      <p class="message message-error">We were unable to confirm your identity using the details provided, so we
+        cannot continue through self-service.</p>
+      <p>Please contact our collections team, who will help you directly. Your details have been passed to an agent
+        so you will not need to repeat information.</p>
+      <button class="btn btn-secondary prototype-only" onclick="showScreen('agent-handoff')">View Agent Handoff (prototype only)</button>
+      <button class="btn btn-primary" onclick="startOver()">Start Over</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-02, US-13</p>
+      <p><strong>Data:</strong> Verification outcome and referral reason</p>
+      <p><strong>Rule:</strong> Failed verification prevents access to account information</p>
+      <p><strong>Next step:</strong> Manual agent support</p>
+      <p><strong>Branch:</strong> Self-service journey ends</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: ACCOUNT SUMMARY -->
+  <section class="screen" data-screen="account-summary">
+    <div class="card">
+      <h1>Your Account Summary</h1>
+      <div id="account-summary-content"></div>
+      <button class="btn btn-primary" onclick="showScreen('choose-action')">Continue</button>
+      <button class="btn btn-link" onclick="leaveJourney('account-summary')">Leave journey</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-04, US-05</p>
+      <p><strong>Data:</strong> Customer name, account, outstanding balance and account status</p>
+      <p><strong>Rule:</strong> Account information is only displayed after successful verification</p>
+      <p><strong>Next step:</strong> Choose Next Action</p>
+      <p><strong>Branch:</strong> Required account information unavailable → Routed to Agent</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: CHOOSE NEXT ACTION -->
+  <section class="screen" data-screen="choose-action">
+    <div class="card">
+      <h1>Choose Next Action</h1>
+      <p>Select what you would like to do:</p>
+      <button class="btn btn-option" onclick="chooseJourney('arrangement')">Set up a repayment arrangement</button>
+      <button class="btn btn-option" onclick="chooseJourney('ptp')">Make a promise to pay</button>
+      <button class="btn btn-link" onclick="leaveJourney('choose-action')">Leave journey</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-06 and relevant payment/PTP stories</p>
+      <p><strong>Data:</strong> Selected customer action</p>
+      <p><strong>Rule:</strong> Only supported Phase 1 self-service actions are available</p>
+      <p><strong>Next step:</strong> Eligibility Data Check</p>
+      <p><strong>Branch:</strong> Unsupported cases must not proceed through automated self-service</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: ELIGIBILITY DATA CHECK -->
+  <section class="screen" data-screen="eligibility-data">
+    <div class="card">
+      <h1>Eligibility Data Check</h1>
+      <p>Before we can assess your eligibility for self-service, we check that all required data is available.</p>
+      <div id="eligibility-data-content"></div>
+      <button class="btn btn-primary" onclick="runEligibilityDataCheck()">Continue</button>
+      <button class="btn btn-link" onclick="leaveJourney('eligibility-data')">Leave journey</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-03</p>
+      <p><strong>Data:</strong> Availability of required eligibility data</p>
+      <p><strong>Rule:</strong> All required eligibility data must be available before automated eligibility assessment can run</p>
+      <p><strong>Next step:</strong> Eligibility Assessment</p>
+      <p><strong>Branch:</strong> Missing required data → Routed to Agent / Manual Review</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: ELIGIBILITY ASSESSMENT -->
+  <section class="screen" data-screen="eligibility-assessment">
+    <div class="card">
+      <h1>Eligibility Assessment</h1>
+      <p>We check your case against the agreed self-service eligibility rules.</p>
+      <div id="eligibility-assessment-content"></div>
+      <button class="btn btn-primary" onclick="runEligibilityAssessment()">Continue</button>
+      <button class="btn btn-link" onclick="leaveJourney('eligibility-assessment')">Leave journey</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-06, US-11</p>
+      <p><strong>Data:</strong> Mock eligibility result and reason</p>
+      <p><strong>Rule:</strong> Only straightforward cases meeting agreed eligibility criteria can use self-service</p>
+      <p><strong>Next step:</strong> Payment Plan or PTP Flow</p>
+      <p><strong>Branch:</strong> Ineligible → Routed to Agent</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 8A: REPAYMENT ARRANGEMENT OPTIONS -->
+  <section class="screen" data-screen="repayment-options">
+    <div class="card">
+      <h1>Repayment Arrangement Options</h1>
+      <p>Select one of the options available for your account:</p>
+      <div id="repayment-options-content"></div>
+      <button class="btn btn-secondary" onclick="noSuitableOption()">None of these options work for me</button>
+      <button class="btn btn-link" onclick="leaveJourney('repayment-options')">Leave journey</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-07, US-08, US-12</p>
+      <p><strong>Data:</strong> Eligible repayment options and selected option</p>
+      <p><strong>Rule:</strong> Only eligible options are displayed</p>
+      <p><strong>Next step:</strong> Review and Confirm</p>
+      <p><strong>Branch:</strong> No suitable option → Routed to Agent</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 8B: PROMISE TO PAY -->
+  <section class="screen" data-screen="ptp">
+    <div class="card">
+      <h1>Promise to Pay</h1>
+      <p>Tell us how much you can pay and when.</p>
+      <label for="ptp-amount">Promise amount (£)</label>
+      <input type="number" id="ptp-amount" min="1" step="0.01" placeholder="e.g. 150.00">
+      <label for="ptp-date">Payment date</label>
+      <input type="date" id="ptp-date">
+      <div id="ptp-error" class="message message-error hidden"></div>
+      <button class="btn btn-primary" onclick="submitPTP()">Continue</button>
+      <button class="btn btn-link" onclick="leaveJourney('ptp')">Leave journey</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-09, US-15</p>
+      <p><strong>Data:</strong> Promise amount and promised payment date</p>
+      <p><strong>Rule:</strong> Required PTP details must be supplied before confirmation</p>
+      <p><strong>Next step:</strong> Review and Confirm</p>
+      <p><strong>Branch:</strong> Invalid/missing information → remain on screen with clear validation message</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 9: REVIEW AND CONFIRM -->
+  <section class="screen" data-screen="review-confirm">
+    <div class="card">
+      <h1>Review and Confirm</h1>
+      <div id="review-confirm-content"></div>
+      <button class="btn btn-secondary" onclick="goBackFromReview()">Back</button>
+      <button class="btn btn-primary" onclick="confirmSelection()">Confirm</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-08, US-09, US-15</p>
+      <p><strong>Data:</strong> Selected arrangement/PTP and confirmation details</p>
+      <p><strong>Rule:</strong> Customer must explicitly confirm before the arrangement/PTP is recorded</p>
+      <p><strong>Next step:</strong> Confirmation / Next Steps</p>
+      <p><strong>Branch:</strong> Customer can go back before confirming</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 10: CONFIRMATION / PAYMENT INSTRUCTIONS -->
+  <section class="screen" data-screen="confirmation">
+    <div class="card">
+      <h1>Your Arrangement is Confirmed</h1>
+      <p class="message message-success">Your arrangement has been recorded successfully.</p>
+      <div id="confirmation-content"></div>
+      <div class="callout">
+        <strong>Important:</strong> Smart-Recovery does not process payments. Please use Legacy Trust Bank's
+        existing payment process (as you would normally) to make your payment.
+      </div>
+      <button class="btn btn-primary" onclick="finishJourney()">Finish</button>
+      <button class="btn btn-secondary" onclick="startOver()">Start Over</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-09, US-10, US-15</p>
+      <p><strong>Data:</strong> Confirmed arrangement/PTP and next-step instructions</p>
+      <p><strong>Rule:</strong> Payment is not processed within Smart-Recovery in Phase 1</p>
+      <p><strong>Next step:</strong> Journey complete / existing payment process</p>
+      <p><strong>Branch:</strong> None</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 11: ROUTED TO AGENT -->
+  <section class="screen" data-screen="routed-agent">
+    <div class="card">
+      <h1>Support From Our Collections Team</h1>
+      <div id="routed-agent-content"></div>
+      <button class="btn btn-secondary prototype-only" onclick="showScreen('agent-handoff')">View Agent Handoff (prototype only)</button>
+      <button class="btn btn-primary" onclick="startOver()">Start Over</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-02, US-05, US-11, US-12, US-13</p>
+      <p><strong>Data:</strong> Referral reason, relevant customer/account context and completed portal activity</p>
+      <p><strong>Rule:</strong> Unsupported/exception cases must route safely to manual agent support with context preserved</p>
+      <p><strong>Next step:</strong> Manual agent support</p>
+      <p><strong>Branch:</strong> Self-service ends</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 12: AGENT HANDOFF VIEW -->
+  <section class="screen" data-screen="agent-handoff">
+    <div class="prototype-banner">PROTOTYPE REVIEW VIEW — NOT CUSTOMER FACING</div>
+    <div class="card">
+      <h1>Agent Handoff Context</h1>
+      <p>This is the context that would be passed to a collections agent, so they do not need to repeat work
+        already completed during self-service.</p>
+      <div id="agent-handoff-content"></div>
+      <button class="btn btn-secondary" onclick="history.back()">Back</button>
+      <button class="btn btn-primary" onclick="startOver()">Start Over</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-13, US-14</p>
+      <p><strong>Data:</strong> Customer context, portal journey history, referral reason and timestamp</p>
+      <p><strong>Rule:</strong> Relevant context and referral reason must be preserved during handoff</p>
+      <p><strong>Next step:</strong> Agent manually handles case</p>
+      <p><strong>Branch:</strong> None</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 13: ABANDONED JOURNEY -->
+  <section class="screen" data-screen="abandoned">
+    <div class="card">
+      <h1>You Have Left the Journey</h1>
+      <p>You have exited Smart-Recovery before completing your request. No arrangement has been set up.</p>
+      <p>You can return at any time to continue managing your account, or contact our collections team for help.</p>
+      <button class="btn btn-primary" onclick="startOver()">Start Over</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-14, US-16</p>
+      <p><strong>Data:</strong> Last completed stage, journey type, outcome and timestamp</p>
+      <p><strong>Rule:</strong> Abandoned journeys must be distinguishable from completed and agent-routed journeys</p>
+      <p><strong>Next step:</strong> Journey ends</p>
+      <p><strong>Branch:</strong> Recorded as abandoned</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 14: AUDIT / JOURNEY REVIEW -->
+  <section class="screen" data-screen="audit">
+    <div class="prototype-banner">PROTOTYPE REVIEW VIEW — NOT CUSTOMER FACING</div>
+    <div class="card">
+      <h1>Audit / Journey Review</h1>
+      <p>This internal-only screen demonstrates how Smart-Recovery captures portal activity for audit and reporting.</p>
+      <div id="audit-table-content"></div>
+      <button class="btn btn-primary" onclick="showScreen('landing')">Back to Landing</button>
+    </div>
+
+    <div class="annotation">
+      <p class="annotation-title">Prototype Annotation</p>
+      <p><strong>Stories:</strong> US-14, US-15, US-16, US-17</p>
+      <p><strong>Data:</strong> Portal actions, timestamps, journey outcomes and confirmed PTP/arrangement details</p>
+      <p><strong>Rule:</strong> Relevant customer actions and journey outcomes must be traceable</p>
+      <p><strong>Next step:</strong> Internal reporting/audit use</p>
+      <p><strong>Branch:</strong> None</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
