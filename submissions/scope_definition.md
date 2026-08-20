@@ -74,7 +74,7 @@ This would require an internal investigation on a possible system breech and inv
 
 3. Customers possess customer accounts within Legacy's payment portal.
 
-## User Stories Ranking
+## User Stories Prioritization
 
 Top priority: login, lockout, and self-service payment come first because everything else depends on them. Promise-to-pay and escalation notification follow closely since they trigger most of the collections epic. Agent-assisted recovery closes a real security gap.
 
