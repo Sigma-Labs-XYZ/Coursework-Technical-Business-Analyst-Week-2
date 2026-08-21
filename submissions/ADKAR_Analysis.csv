@@ -1,0 +1,74 @@
+Stakeholder Group,Awareness,Desire,Knowledge,Ability,Reinforcement,Key Risk,Mitigation Action,Delivery Implication
+Team Leader and Management,"Reduce missed follow-ups, 
+duplicated work, reduce agents time 
+cross-referencing spreadsheets instead
+ of actually recovering debt. ","A new system that the team will believe in and 
+reduce the agent's workload.","A to-be workflow that states the new changes in the 
+debt collection system that the agents will adopt along 
+with service exceptions. A clear understanding of the 
+escalation paths for each stage of a delinquent account.","Pilot the new system with a small focus group 
+and create a feedback loop to assess improvements.
+Create training programmes to allow the agents 
+to familiarise with the new system and build confidence.
+Training staff to learn the new system rollouts to 
+get them more confortable with the changes.","A strong, integrated system where management 
+states that  agents have abandoned the old 
+spreadsheet workarounds through a reduction in manual data 
+reconciliation tickets.","Agents may not accept the system and prefer to 
+continue to work the way they are used to due 
+distrust or struggling to adapt.","Create an incentive such as visible recognition 
+and weekly callouts for early adopters
+to encourage skeptical agents 
+to adopt the new system. Create regular 
+team training and regular meetings to ensure 
+agents able to adapt and are adopting the 
+system.","It will create a faster system adoption 
+from the agents and persuade 
+skeptical agents to use it. Though it may 
+be received with some resistance by 
+senior agents."
+Team Leader and Management Risk Rate ,Low,Medium,High,High,Medium,,,
+Finance,"Tackle the loss of 15% recoverable revenue due to 
+operational inefficiency by reducing agent hours
+ used on spreadsheet reconciliation and duplicated work.","Confidence that the investment will generate 
+measurable returns, not just activity. ","Transparent cost assumptions, a realistic timeline, 
+and clear in/out scope decisions. Jira backlog 
+and workflow explicitly flag where 
+training dependencies exist, and budget time for it.","An execution plan that accounts for realistic ramp-up time, 
+such as agent training before they can use the portal 
+effectively, that's a cost and a timeline risk. ","Collections rate improvement, reduction in duplicated agent
+ activity, reduced average case resolution time which demonstrate 
+and improvement on collections performance and reduction 
+of duplicated effort, ensuring a positive return on investment through 
+a monthly P&L impact report.","The finance department may not understand the 
+direct impact the automation opportunities may 
+have the debt collections team and how it can 
+increase revenue.","Create a workflow diagram to visually 
+show to the finance team how the different 
+automations positively affect revenue.","It will inform finance team members on
+the purpose of each automation process
+in Phase 1, which will the process easier 
+to defend in a funding review."
+Finance Risk Rate ,Medium,Medium,High,Low,High,,,
+Product and Delivery,"A Phase 1 product that is effective and possesses positive 
+deliverables where agent hours are effectively reduced on 
+unnecessary manual data handling and that will increase 
+the loss in revenue.","A buildable system that is within the scope 
+of the problem, that can be concretly 
+implemented and will satisfy stakeholder needs.","A strong scope discipline, story quality and credible 
+dependencies. A prototype that matches what the backlog 
+states what will be built.","An actionable plan with consistent development that 
+demonstrates that the automated opportunities will 
+create deliverables that match the stakeholder needs.","Ongoing visibility and proof that Phase 1 has had the planned, positive
+impact on the debt collections team from regular checkpoints 
+against the backlog agreed.
+Early metrics that ensure the design is working as expected.","The Phase 1 processing and prototype may not 
+be well received by other stakeholders and they 
+may feel their needs are not being met.","Create regular checkpoints with
+stakeholders at each processing stage to 
+ensure their needs are being met within the
+deliverables and are aware of the changes.","It will ensure higher acceptance by the 
+various stakeholders of each department.
+It may add more time in defining the scope
+and in prototype delivery."
+Product and Delivery Risk Rate,Low,High,Medium,High,Medium,,,

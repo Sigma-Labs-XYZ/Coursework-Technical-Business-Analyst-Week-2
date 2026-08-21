@@ -1,27 +1,27 @@
-## In scope and Justifications
+# In scope and Justifications
 
-# Stated on to-be workflow 1:
+## Stated on to-be workflow 1:
 
 1. Promise-to-pay capture:
-An automated system that would create digital record in the system as proof of customers who agreed to an payment plan, reducing repetitive contact from agents due to unknown outcomes from verbal agreements. Customers would also receive a confirmation email of the capture. 
+An automated system that creates a digital record in the system of customers who have agreed to a payment plan, reducing repetitive contact from agents who were unaware of unknown outcomes from promise-to-pay verbal agreements. Customers will also receive a confirmation email of the promise capture. 
 
 2. Automated escalation system:
-An automated notification system once a delinquent account becomes high risk by a customer ignoring the various contact points from the automated system, the agent will receive the notification to contact the customer. Customers will also be able to report unforeseen circumstances relating to their repayments or accounts security. A keyword capture system will aid to increasing the visibility of a complex case and notify the agents to contact customers.
+Once a delinquent account becomes high risk through a customer ignoring various contact points from the automated system, an agent will receive a notification to contact the customer. Customers will also be able to report unforeseen circumstances relating to their debt repayments or from account security breeches. A keyword capture system will be implemented to increase complex case visibility and inform the agents of what the specific case issue is.
 
 3. Automated follow up update report:
-This would create an update on the client dashboard where both agents and customers can see what was the outcome of the latest contact point was. It will reduce repetitive customer contact due to reduced missed outcome updates in the system records. This would be logged by the agents.
+It will create a logged outcome update in the new system, whether the customer has accepted a promise-to-pay capture or has neglected to do so within the expected timeframe. This will ensure agents have a clear outcome record before contacting the customer.
 
-# Stated on to-be workflow 2:
+## Stated on to-be workflow 2:
 
 4. Identification account verification:
-It validates the account credentials from the user, if the details are validated, the account summary should be visible to the customer. Otherwise, if validation fails, a notification should be automated to the customer about fraudulent use of the account.
+It validates the account credentials from the user. If the details are validated, the account summary should be visible to the customer. Otherwise, if validation fails, a notification should be automated to the customer about fraudulent use of the account.
 
-# Stated on to-be workflow 3:
+## Stated on to-be workflow 3:
 
 5. Self-service Debt Repayment:
 This will help customers repay their debts online. If the customer reports hardship that refrains them from paying their debts, the case will be escalated to an agent to deal with the complicated cases. The system will capture specific keywords in the report to guide the specific outcome to the agent.
 
-# Stated on both to-be workflow 2 and 3:
+## Stated on both to-be workflow 2 and 3:
 6. Recorded Audit Trailing:
 Automated records of any activity in a debtor's account, such as a setting up for a payment plan, a promise-to-pay confirmation or a completed payment transaction. It records the specific action and timestamp. It will act as a digital paper trail, allowing auditors and administrators to trace a process from its origin to its final state.
 
@@ -44,10 +44,10 @@ It risks to push the Phase 1 development into scope creep and can create delay o
 5. Escalating a high delinquent case into compliance:
 Compliance and investigation of a delinquent case requires the involvement of the legal team and corrective action.
 
-6. Complex case resolution
+6. Complex case resolution:
 Complex cases require a plan of action between team leaders and stakeholders and varies case by case.
 
-7. Fraudulent account log-in investigation
+7. Fraudulent account log-in investigation:
 This would require an internal investigation on a possible system breech and invoke collaboration with external third parties on identity theft and the cyber security team. 
 
 ## Assumptions
@@ -88,6 +88,9 @@ Complex case detection and reporting will be at the lowest priority, all the oth
 
 [word this better]
 
-When developing the user stories for the prototype backlog, the foundational components were prioritized first, the account login action and account lockout security was also considered first due to 
+When developing the user stories for the prototype backlog, the foundational components were prioritized first, specifically account access/verification and account security (US-01 to US-04). 
+
+
+such as the account login action and account lockout for preliminary security. The promise-to-pay 
 
 the self-service payment portal with where the customer can log in and view their account. For security reasons, the account lockout was also The promise-to-pay 
