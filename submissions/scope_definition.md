@@ -79,18 +79,14 @@ This would require an internal investigation on a possible system breech and inv
 
 ## User Stories Prioritization
 
-Top priority: login, lockout, and self-service payment come first because everything else depends on them. Promise-to-pay and escalation notification follow closely since they trigger most of the collections epic. Agent-assisted recovery closes a real security gap.
+When developing the user stories for the prototype backlog, the foundational components were prioritized first, specifically account access/verification and account security (US-01 TO US-03). These are crucial components to develop a minimum viable product before considering the development of payment features within the portal. 
 
-Mid priority: fraud reporting and breach notification complete the security loop. Proposed payment plans, contact-attempt logging, and confirmation emails support the core flow without blocking anything else. Payment reporting and team-leader escalation are compliance-important but lower urgency.
+Secondly, the development of the promise-to-pay capture and self-service payments due to having the largest impact of the debt collections service, bridging the gap between missed promise-to-pay agreements and missed payments (US-04, US-05). An escalation notification of failed promise-to-pay agreements will be implemented to create higher visibility to agent and avoid debt collection neglect.
 
-Complex case detection and reporting will be at the lowest priority, all the other components must be implemented before adding this feature.
+The third implementation strategy would be to create a fraudulent login report feature, where agents can be notified of exceeded login attempts, or whether a customer want to notify an agent that their account may be compromised (US-8, US-9).
 
+As in mid-priority development, the development of a personalized payment plan that the customer can customize (within the minimum payment threshold) or even just perform a one-off payment, allowing them to clear their debts quicker (US-10). These components are important however chronologically cannot be the primary focus.
 
-[word this better]
+Lastly, a promise-to-pay email confirmation sent to the customer so they can be aware of their payment plan agreements and remove the need for repetitive contacts with agents. Recorded payment updates for consistent audit trailing for clearer case reviewing(US-11 to US-15). These components are important however chronologically cannot be the primary focus.
 
-When developing the user stories for the prototype backlog, the foundational components were prioritized first, specifically account access/verification and account security (US-01 to US-04). 
-
-
-such as the account login action and account lockout for preliminary security. The promise-to-pay 
-
-the self-service payment portal with where the customer can log in and view their account. For security reasons, the account lockout was also The promise-to-pay 
+The lowest priority implementation would be a customer reporting system where customer's can notify the debts collections team of any case complexity they may be experiencing such as hardship or account summary/ payment record inconsistencies (US-16, US-17). These components are not considered Business critical for an MVP but would assist in reducing wasted time by agents, and the number of contact journeys between agents and customers.
