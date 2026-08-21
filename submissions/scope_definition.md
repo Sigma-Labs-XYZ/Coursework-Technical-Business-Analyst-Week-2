@@ -6,7 +6,7 @@
 An automated system that would create digital record in the system as proof of customers who agreed to an payment plan, reducing repetitive contact from agents due to unknown outcomes from verbal agreements. Customers would also receive a confirmation email of the capture. 
 
 2. Automated escalation system:
-An automated notification system once a delinquent account becomes high risk by a customer ignoring the various contact points from the automated system, the agent will receive the notification to contact the customer.
+An automated notification system once a delinquent account becomes high risk by a customer ignoring the various contact points from the automated system, the agent will receive the notification to contact the customer. Customers will also be able to report unforeseen circumstances relating to their repayments or accounts security. A keyword capture system will aid to increasing the visibility of a complex case and notify the agents to contact customers.
 
 3. Automated follow up update report:
 This would create an update on the client dashboard where both agents and customers can see what was the outcome of the latest contact point was. It will reduce repetitive customer contact due to reduced missed outcome updates in the system records. This would be logged by the agents.
@@ -28,7 +28,7 @@ Automated records of any activity in a debtor's account, such as a setting up fo
 
 ## Out of scope and Justifications
 
-1. Automated Cross-channel sync and Duplication Elimination:
+1. Cross-channel Data Merging and Duplicate Elimination:
 Cost of implementation and effort period are too extensive to be considered in the scope of phase 1.
 However, I strongly suggest it as a Phase 2 candidate.
 
@@ -64,6 +64,7 @@ This would require an internal investigation on a possible system breech and inv
 
 5. Customers will have access to their account details if credentials are correct.
 
+6. Customer reports will be automatically saved in the database system.
 
 
 ## Dependencies and constraints
@@ -74,12 +75,19 @@ This would require an internal investigation on a possible system breech and inv
 
 3. Customers possess customer accounts within Legacy's payment portal.
 
+4. Agents must accept and align their workflow along with the new updated system.
+
 ## User Stories Prioritization
 
 Top priority: login, lockout, and self-service payment come first because everything else depends on them. Promise-to-pay and escalation notification follow closely since they trigger most of the collections epic. Agent-assisted recovery closes a real security gap.
 
 Mid priority: fraud reporting and breach notification complete the security loop. Proposed payment plans, contact-attempt logging, and confirmation emails support the core flow without blocking anything else. Payment reporting and team-leader escalation are compliance-important but lower urgency.
 
-Password recovery's relationship to the lockout flow is still unresolved, so it's parked below stories with a clearer path forward. Complex case detection and reporting can't really be built yet — the hardship-keyword criteria they depend on haven't been defined.
+Complex case detection and reporting will be at the lowest priority, all the other components must be implemented before adding this feature.
+
 
 [word this better]
+
+When developing the user stories for the prototype backlog, the foundational components were prioritized first, the account login action and account lockout security was also considered first due to 
+
+the self-service payment portal with where the customer can log in and view their account. For security reasons, the account lockout was also The promise-to-pay 
