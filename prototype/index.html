@@ -19,6 +19,7 @@
 <main class="app-main">
 
   <!-- SCREEN 1: LANDING -->
+  <!-- Stories: Portal entry / no specific story | Data: Introductory Smart-Recovery information | Rule: No customer account information can be displayed before successful verification | Next: Identity Verification -->
   <section class="screen" data-screen="landing">
     <div class="card">
       <h1>Welcome to Smart-Recovery</h1>
@@ -42,6 +43,7 @@
   </section>
 
   <!-- SCREEN 2: IDENTITY VERIFICATION -->
+  <!-- Stories: US-01, US-02 | Data: Mock customer verification details | Rule: Customer must successfully verify before account information is displayed | Next: Account Summary (failed verification branches to Verification Failed) -->
   <section class="screen" data-screen="verify">
     <div class="card">
       <h1>Identity Verification</h1>
@@ -64,13 +66,14 @@
   </section>
 
   <!-- SCREEN 3: VERIFICATION FAILED -->
+  <!-- Stories: US-02, US-13 | Data: Verification outcome and referral reason | Rule: Failed verification prevents access to account information | Next: Manual agent support (self-service journey ends) -->
   <section class="screen" data-screen="verify-failed">
     <div class="card">
       <h1>We could not verify your identity</h1>
       <p class="message message-error">We were unable to confirm your identity using the details provided, so we
         cannot continue through self-service.</p>
-      <p>Please contact our collections team, who will help you directly. Your details have been passed to an agent
-        so you will not need to repeat information.</p>
+      <p>Please contact our collections team, who will help you directly. We have recorded your verification
+        attempt and the reason for referral so the support team have this context when you get in touch.</p>
       <button class="btn btn-secondary prototype-only" onclick="showScreen('agent-handoff')">View Agent Handoff (prototype only)</button>
       <button class="btn btn-primary" onclick="startOver()">Start Over</button>
     </div>
@@ -86,6 +89,7 @@
   </section>
 
   <!-- SCREEN 4: ACCOUNT SUMMARY -->
+  <!-- Stories: US-04, US-05 | Data: Customer name, account, outstanding balance and account status | Rule: Account information is only displayed after successful verification | Next: Choose Next Action (required account information unavailable branches to Routed to Agent) -->
   <section class="screen" data-screen="account-summary">
     <div class="card">
       <h1>Your Account Summary</h1>
@@ -105,6 +109,7 @@
   </section>
 
   <!-- SCREEN 5: CHOOSE NEXT ACTION -->
+  <!-- Stories: US-06 and relevant payment/PTP stories | Data: Selected customer action | Rule: Only supported Phase 1 self-service actions are available | Next: Eligibility Data Check -->
   <section class="screen" data-screen="choose-action">
     <div class="card">
       <h1>Choose Next Action</h1>
@@ -125,6 +130,7 @@
   </section>
 
   <!-- SCREEN 6: ELIGIBILITY DATA CHECK -->
+  <!-- Stories: US-03 | Data: Availability of required eligibility data | Rule: All required eligibility data must be available before automated eligibility assessment can run | Next: Eligibility Assessment (missing required data branches to Routed to Agent / Manual Review) -->
   <section class="screen" data-screen="eligibility-data">
     <div class="card">
       <h1>Eligibility Data Check</h1>
@@ -145,6 +151,7 @@
   </section>
 
   <!-- SCREEN 7: ELIGIBILITY ASSESSMENT -->
+  <!-- Stories: US-06, US-11 | Data: Mock eligibility result and reason | Rule: Only straightforward cases meeting agreed eligibility criteria can use self-service | Next: Payment Plan or PTP Flow (ineligible branches to Routed to Agent) -->
   <section class="screen" data-screen="eligibility-assessment">
     <div class="card">
       <h1>Eligibility Assessment</h1>
@@ -165,6 +172,7 @@
   </section>
 
   <!-- SCREEN 8A: REPAYMENT ARRANGEMENT OPTIONS -->
+  <!-- Stories: US-07, US-08, US-12 | Data: Eligible repayment options and selected option | Rule: Only eligible options are displayed | Next: Review and Confirm (no suitable option branches to Routed to Agent) -->
   <section class="screen" data-screen="repayment-options">
     <div class="card">
       <h1>Repayment Arrangement Options</h1>
@@ -185,6 +193,7 @@
   </section>
 
   <!-- SCREEN 8B: PROMISE TO PAY -->
+  <!-- Stories: US-09, US-15 | Data: Promise amount and promised payment date | Rule: Required PTP details must be supplied before confirmation | Next: Review and Confirm (invalid/missing information remains on screen with validation message) -->
   <section class="screen" data-screen="ptp">
     <div class="card">
       <h1>Promise to Pay</h1>
@@ -209,6 +218,7 @@
   </section>
 
   <!-- SCREEN 9: REVIEW AND CONFIRM -->
+  <!-- Stories: US-08, US-09, US-15 | Data: Selected arrangement/PTP and confirmation details | Rule: Customer must explicitly confirm before the arrangement/PTP is recorded | Next: Confirmation / Next Steps (customer can go back before confirming) -->
   <section class="screen" data-screen="review-confirm">
     <div class="card">
       <h1>Review and Confirm</h1>
@@ -228,6 +238,7 @@
   </section>
 
   <!-- SCREEN 10: CONFIRMATION / PAYMENT INSTRUCTIONS -->
+  <!-- Stories: US-09, US-10, US-15 | Data: Confirmed arrangement/PTP and next-step instructions | Rule: Payment is not processed within Smart-Recovery in Phase 1 | Next: Journey complete / existing payment process -->
   <section class="screen" data-screen="confirmation">
     <div class="card">
       <h1>Your Arrangement is Confirmed</h1>
@@ -252,6 +263,7 @@
   </section>
 
   <!-- SCREEN 11: ROUTED TO AGENT -->
+  <!-- Stories: US-02, US-05, US-11, US-12, US-13 | Data: Referral reason, relevant customer/account context and completed portal activity | Rule: Unsupported/exception cases must route safely to manual agent support with context preserved | Next: Manual agent support (self-service ends) -->
   <section class="screen" data-screen="routed-agent">
     <div class="card">
       <h1>Support From Our Collections Team</h1>
@@ -271,6 +283,7 @@
   </section>
 
   <!-- SCREEN 12: AGENT HANDOFF VIEW -->
+  <!-- Stories: US-13, US-14 | Data: Customer context, portal journey history, referral reason and timestamp | Rule: Relevant context and referral reason must be preserved during handoff | Next: Agent manually handles case -->
   <section class="screen" data-screen="agent-handoff">
     <div class="prototype-banner">PROTOTYPE REVIEW VIEW — NOT CUSTOMER FACING</div>
     <div class="card">
@@ -293,6 +306,7 @@
   </section>
 
   <!-- SCREEN 13: ABANDONED JOURNEY -->
+  <!-- Stories: US-14, US-16 | Data: Last completed stage, journey type, outcome and timestamp | Rule: Abandoned journeys must be distinguishable from completed and agent-routed journeys | Next: Journey ends (recorded as abandoned) -->
   <section class="screen" data-screen="abandoned">
     <div class="card">
       <h1>You Have Left the Journey</h1>
@@ -312,6 +326,7 @@
   </section>
 
   <!-- SCREEN 14: AUDIT / JOURNEY REVIEW -->
+  <!-- Stories: US-14, US-15, US-16, US-17 | Data: Portal actions, timestamps, journey outcomes and confirmed PTP/arrangement details | Rule: Relevant customer actions and journey outcomes must be traceable | Next: Internal reporting/audit use -->
   <section class="screen" data-screen="audit">
     <div class="prototype-banner">PROTOTYPE REVIEW VIEW — NOT CUSTOMER FACING</div>
     <div class="card">
