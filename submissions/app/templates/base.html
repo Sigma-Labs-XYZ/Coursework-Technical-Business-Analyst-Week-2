@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Legacy Trust Debt Collection Portal">
+  <title>{% block title %}Legacy Trust Portal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header" role="banner">
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container flex items-center justify-between">
+        <h1 class="navbar-brand">
+          <a href="/" class="text-primary font-bold">Legacy Trust</a>
+        </h1>
+        <div class="navbar-menu">
+          {% if session.get('customer_id') %}
+            <span class="text-secondary">{{ session.get('customer_name') }}</span>
+            <a href="/logout" class="btn btn-outline ml-2">Logout</a>
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main role="main">
+    <div class="container">
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Page Content -->
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container text-center text-secondary">
+      <p>&copy; 2026 Legacy Trust. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <style>
+    .header {
+      background-color: #F5F5F5;
+      border-bottom: 1px solid #CCCCCC;
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+    }
+
+    .navbar-brand {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .ml-2 {
+      margin-left: 1rem;
+    }
+
+    .footer {
+      border-top: 1px solid #CCCCCC;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      background-color: #F5F5F5;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  </style>
+</body>
+</html>

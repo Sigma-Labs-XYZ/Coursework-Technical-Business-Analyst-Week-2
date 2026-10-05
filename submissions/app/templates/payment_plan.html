@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Plan - Legacy Trust Portal{% endblock %}
+
+{% block content %}
+  <section class="payment-section">
+    <article class="card">
+      <header class="card-header">
+        <h1 class="text-2xl mb-0">Payment Plan</h1>
+      </header>
+
+      <div class="card-body">
+        <form method="POST" action="/payment_plan" class="payment-form">
+
+          <!-- Account Summary Info -->
+          <div class="info-box mb-4">
+            <h2 class="text-lg font-bold mb-2">Account Summary</h2>
+            <div class="info-row">
+              <span class="info-label">Total Balance:</span>
+              <span class="info-value font-bold">£{{ balance }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Minimum Payment:</span>
+              <span class="info-value">£{{ minimum_payment }}</span>
+            </div>
+          </div>
+
+          <!-- Payment Amount -->
+          <div class="form-group">
+            <label for="payment_amount">Payment amount</label>
+            <input
+              type="number"
+              id="payment_amount"
+              name="payment_amount"
+              step="0.01"
+              min="{{ minimum_payment }}"
+              value="{{ minimum_payment }}"
+              required
+              aria-label="Monthly payment amount"
+            >
+            <p class="text-sm text-secondary mt-1">Minimum: £{{ minimum_payment }}</p>
+          </div>
+
+          <!-- Payment Schedule -->
+          <div class="form-group">
+            <fieldset>
+              <legend class="font-bold mb-2">Payment schedule</legend>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="payment_schedule" value="weekly" required>
+                  <span>Weekly</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="payment_schedule" value="bi-weekly" required>
+                  <span>Bi-weekly</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="payment_schedule" value="monthly" checked required>
+                  <span>Monthly</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="form-group">
+            <fieldset>
+              <legend class="font-bold mb-2">Payment method:</legend>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="payment_method" value="visa" required>
+                  <span>VISA</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="payment_method" value="mastercard" required>
+                  <span>Mastercard</span>
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="payment_method" value="amex" required>
+                  <span>AMEX</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Card Details -->
+          <div class="card-details-section">
+            <h3 class="text-lg font-bold mb-3">Card Details</h3>
+
+            <div class="form-group">
+              <label for="card_number">Card number</label>
+              <input
+                type="text"
+                id="card_number"
+                name="card_number"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+                aria-label="Credit card number"
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="postcode">Postcode</label>
+                <input
+                  type="text"
+                  id="postcode"
+                  name="postcode"
+                  placeholder="AB12 3CD"
+                  required
+                  aria-label="Postcode"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <input
+                  type="text"
+                  id="cvv"
+                  name="cvv"
+                  maxlength="4"
+                  placeholder="123"
+                  required
+                  aria-label="Card security code"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="btn-group mt-4">
+            <button type="submit" class="btn btn-primary btn-full">Confirm Payment Plan</button>
+            <a href="/promise_to_pay" class="btn btn-outline btn-full text-center">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </article>
+  </section>
+
+  <style>
+    .payment-section {
+      padding-top: 2rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.125rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
+    .info-box {
+      background-color: #F5F5F5;
+      border: 1px solid #CCCCCC;
+      border-radius: 4px;
+      padding: 1rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #E0E0E0;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: #666666;
+    }
+
+    .info-value {
+      text-align: right;
+      color: #D32F2F;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .radio-label input[type="radio"] {
+      width: auto;
+      margin-right: 0.75rem;
+      cursor: pointer;
+      accent-color: #D32F2F;
+    }
+
+    .card-details-section {
+      border-top: 1px solid #CCCCCC;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .form-row .form-group:last-child {
+      max-width: 150px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .btn-group {
+        flex-direction: row;
+      }
+
+      .btn {
+        flex: 1;
+      }
+    }
+
+    .mt-4 {
+      margin-top: 2rem;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+  </style>
+{% endblock %}
